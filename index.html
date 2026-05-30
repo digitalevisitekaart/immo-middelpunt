@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digitale visitekaart - Immo Middelpunt</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #ffffff;
+      color: #101820;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 420px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .intro {
+      margin-top: -8px;
+      text-align: center;
+      padding: 14px 24px 18px;
+    }
+
+    .intro h1 {
+      font-size: 24px;
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #0c4760;
+    }
+
+    .intro p {
+      font-size: 13px;
+      color: #0c4760;
+      font-weight: 600;
+    }
+
+    .accent-line {
+      width: 34px;
+      height: 3px;
+      background: #5cc1d1;
+      border-radius: 10px;
+      margin: 8px auto 0;
+    }
+
+    .content {
+      padding: 0 28px 60px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      background: #ffffff;
+      border: 1px solid #e7e7e7;
+      border-radius: 9px;
+      min-height: 55px;
+      padding: 8px 13px 8px 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .contact-card .icon {
+      width: 39px;
+      height: 39px;
+      border-radius: 8px;
+      background: #101820;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 14px;
+      flex: 0 0 39px;
+    }
+
+    .contact-card .icon img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    .contact-card .text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .contact-card .label {
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .contact-card .value {
+      font-size: 12px;
+      font-weight: 600;
+      color: #222;
+      word-break: break-word;
+    }
+
+    .arrow {
+      color: #5cc1d1;
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 700;
+      margin-left: 8px;
+    }
+
+    .appointment {
+      margin-top: 11px;
+      background: #5cc1d1;
+      color: #ffffff;
+      border-radius: 7px;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      padding: 9px 13px;
+      text-decoration: none;
+      box-shadow: 0 4px 9px rgba(0,0,0,0.12);
+    }
+
+    .appointment img {
+      width: 31px;
+      height: 31px;
+      object-fit: contain;
+      margin-right: 15px;
+    }
+
+    .appointment strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.1;
+    }
+
+    .appointment .arrow {
+      color: #ffffff;
+      margin-left: auto;
+    }
+
+    .social-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0 12px;
+      color: #5cc1d1;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .social-title::before,
+    .social-title::after {
+      content: "";
+      height: 1px;
+      background: #5cc1d1;
+      flex: 1;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 17px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      width: 39px;
+      height: 39px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #eeeeee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.08);
+    }
+
+    .socials img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    .ad-banner {
+      position: relative;
+      display: block;
+      width: calc(100% + 56px);
+      margin-left: -28px;
+      margin-top: -4px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .ad-image {
+      width: 100%;
+      display: block;
+    }
+
+    .buy-link {
+      position: absolute;
+      left: 32px;
+      bottom: 72px;
+      width: 175px;
+      display: block;
+    }
+
+    .buy-link img {
+      width: 100%;
+      display: block;
+    }
+
+    @media (max-width: 360px) {
+      .content {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .intro h1 {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <section class="hero">
+      <img src="banner.png" alt="Immo Middelpunt">
+    </section>
+
+    <section class="intro">
+      <h1>Immo Middelpunt</h1>
+      <p>Uw vastgoedpartner in de regio</p>
+      <div class="accent-line"></div>
+    </section>
+
+    <section class="content">
+
+      <div class="contact-list">
+
+        <a class="contact-card" href="tel:+3252216551">
+          <div class="icon">
+            <img src="telefoon.png" alt="Telefoon">
+          </div>
+          <div class="text">
+            <div class="label">Bel ons</div>
+            <div class="value">052 21 65 51</div>
+          </div>
+          <div class="arrow">›</div>
+        </a>
+
+        <a class="contact-card" href="https://www.immomiddelpunt.be/nl" target="_blank" rel="noopener">
+          <div class="icon">
+            <img src="website.png" alt="Website">
+          </div>
+          <div class="text">
+            <div class="label">Website</div>
+            <div class="value">immomiddelpunt.be</div>
+          </div>
+          <div class="arrow">›</div>
+        </a>
+
+        <a class="contact-card" href="mailto:info@immomiddelpunt.be">
+          <div class="icon">
+            <img src="email.png" alt="E-mail">
+          </div>
+          <div class="text">
+            <div class="label">E-mail</div>
+            <div class="value">info@immomiddelpunt.be</div>
+          </div>
+          <div class="arrow">›</div>
+        </a>
+
+        <a class="contact-card" href="https://www.google.com/maps/search/?api=1&query=Dries+57A+9255+Buggenhout" target="_blank" rel="noopener">
+          <div class="icon">
+            <img src="location.png" alt="Adres">
+          </div>
+          <div class="text">
+            <div class="label">Adres</div>
+            <div class="value">Dries 57A, 9255 Buggenhout</div>
+          </div>
+          <div class="arrow">›</div>
+        </a>
+
+      </div>
+
+      <a class="appointment" href="https://www.immomiddelpunt.be/nl/schatting" target="_blank" rel="noopener">
+        <img src="afspraak.png" alt="Gratis schatting aanvragen">
+        <div>
+          <strong>Vraag je gratis schatting aan</strong>
+        </div>
+        <div class="arrow">›</div>
+      </a>
+
+      <div class="social-title">Volg onze sociale media</div>
+
+      <div class="socials">
+
+        <a href="https://www.facebook.com/immomiddelpunt/" target="_blank" rel="noopener" aria-label="Facebook">
+          <img src="facebook.png" alt="Facebook">
+        </a>
+
+        <a href="https://www.instagram.com/immomiddelpunt/" target="_blank" rel="noopener" aria-label="Instagram">
+          <img src="instagram.png" alt="Instagram">
+        </a>
+
+      </div>
+
+      <div class="ad-banner">
+        <img class="ad-image" src="reclame.png" alt="Tap2Go">
+
+        <a class="buy-link" href="https://www.tap2go.be/" target="_blank" rel="noopener">
+          <img src="kopen.png" alt="Koop nu">
+        </a>
+      </div>
+
+    </section>
+
+  </main>
+</body>
+</html>
